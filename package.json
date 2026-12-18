@@ -1,0 +1,50 @@
+{
+  "name": "omp-skill-doctor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Skill usage auditor, context-cost inspector, and safe auto-invoke cleanup (/skill-doctor) for Oh My Pi (OMP).",
+  "keywords": [
+    "omp-package",
+    "omp-extension",
+    "oh-my-pi",
+    "skills",
+    "context",
+    "doctor"
+  ],
+  "license": "MIT",
+  "author": "Tuan Dinh <baotuan0.0@gmail.com>",
+  "homepage": "https://github.com/tuandinh0801/omp-skill-doctor#readme",
+  "bugs": {
+    "url": "https://github.com/tuandinh0801/omp-skill-doctor/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tuandinh0801/omp-skill-doctor.git"
+  },
+  "files": [
+    "extensions",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test tests/",
+    "typecheck": "bunx tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@oh-my-pi/pi-coding-agent": "^19.3.0",
+    "@oh-my-pi/pi-tui": "^19.3.0"
+  },
+  "omp": {
+    "extensions": [
+      "./extensions/skill-doctor.ts"
+    ]
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.1.2"
+  }
+}

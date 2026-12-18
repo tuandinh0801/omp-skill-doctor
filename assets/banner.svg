@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" width="1024" height="576" role="img" aria-label="omp-skill-doctor diagnostic banner">
+  <title>omp-skill-doctor — Skill Usage Auditor &amp; Context Cleanup for Oh My Pi</title>
+  <defs>
+    <style><![CDATA[
+      .mono { font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+
+      .ecg-trace {
+        stroke-dasharray: 420;
+        stroke-dashoffset: 420;
+        animation: ecgSweep 3.2s linear infinite;
+      }
+      .pulse-dot {
+        animation: dotPulse 1.6s ease-in-out infinite;
+      }
+      .scan-beam {
+        animation: beamSlide 5.2s ease-in-out infinite;
+      }
+      .dim-card-1 {
+        animation: dimSkill 5.2s ease-in-out infinite;
+      }
+      .dim-card-2 {
+        animation: dimSkill 5.2s ease-in-out 0.9s infinite;
+      }
+      .dim-card-3 {
+        animation: dimSkill 5.2s ease-in-out 1.8s infinite;
+      }
+      .bar-trim {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: trimGauge 5.2s ease-in-out infinite;
+      }
+      .live-blink {
+        animation: blinkDot 1.4s ease-in-out infinite;
+      }
+
+      @keyframes ecgSweep {
+        0% { stroke-dashoffset: 420; opacity: 0.4; }
+        12% { opacity: 1; }
+        85% { stroke-dashoffset: 0; opacity: 1; }
+        100% { stroke-dashoffset: -40; opacity: 0.2; }
+      }
+      @keyframes dotPulse {
+        0%, 100% { r: 4.5; opacity: 0.9; }
+        50% { r: 6.5; opacity: 0.35; }
+      }
+      @keyframes beamSlide {
+        0% { transform: translateY(0px); opacity: 0; }
+        8% { opacity: 0.95; }
+        88% { transform: translateY(310px); opacity: 0.95; }
+        100% { transform: translateY(320px); opacity: 0; }
+      }
+      @keyframes dimSkill {
+        0%, 20% { opacity: 1; }
+        50%, 80% { opacity: 0.52; }
+        100% { opacity: 1; }
+      }
+      @keyframes trimGauge {
+        0%, 35% { transform: scaleX(0.52); }
+        60%, 75% { transform: scaleX(0.96); }
+        100% { transform: scaleX(0.52); }
+      }
+      @keyframes blinkDot {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.25; }
+      }
+    ]]></style>
+
+    <!-- Warm Swiss parchment background gradient -->
+    <linearGradient id="paper-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F4EC"/>
+      <stop offset="55%" stop-color="#F1EDE3"/>
+      <stop offset="100%" stop-color="#EAE4D7"/>
+    </linearGradient>
+
+    <!-- Technical drafting grid pattern -->
+    <pattern id="draft-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1C2220" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+
+    <!-- Oscilloscope screen backdrop -->
+    <linearGradient id="scope-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141A18"/>
+      <stop offset="100%" stop-color="#0D1210"/>
+    </linearGradient>
+
+    <!-- Scanner laser beam gradient -->
+    <linearGradient id="beam-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F9D6B" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#0F9D6B" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0F9D6B" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <!-- Emerald ECG glow -->
+    <filter id="ecg-glow" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Subtle card shadow -->
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#161C1A" flood-opacity="0.08"/>
+    </filter>
+
+    <clipPath id="outer-clip">
+      <rect x="0" y="0" width="1024" height="576" rx="20"/>
+    </clipPath>
+    <clipPath id="scanner-clip">
+      <rect x="524" y="138" width="446" height="334" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#outer-clip)">
+    <!-- Base parchment + drafting grid -->
+    <rect width="1024" height="576" fill="url(#paper-bg)"/>
+    <rect width="1024" height="576" fill="url(#draft-grid)"/>
+
+    <!-- Top Swiss clinical instrument rail -->
+    <rect x="0" y="0" width="1024" height="46" fill="#181D1B"/>
+    <circle cx="28" cy="23" r="5" fill="#D95F2B"/>
+    <circle cx="46" cy="23" r="5" fill="#E3A53A"/>
+    <circle cx="64" cy="23" r="5" fill="#16A36E"/>
+    <text x="86" y="27" class="mono" font-size="12" font-weight="600" fill="#D6DED9" letter-spacing="1.4">OH MY PI // DIAGNOSTIC INSTRUMENT</text>
+    <g transform="translate(812, 12)">
+      <rect width="184" height="22" rx="11" fill="#232B28" stroke="#31403A" stroke-width="1"/>
+      <circle cx="15" cy="11" r="3.5" fill="#22C58B" class="live-blink"/>
+      <text x="26" y="15" class="mono" font-size="11" font-weight="600" fill="#A6E8CC">ZERO-LLM AUDIT READY</text>
+    </g>
+
+    <!-- Corner registration marks -->
+    <g stroke="#1C2220" stroke-opacity="0.22" stroke-width="1.2" fill="none">
+      <path d="M 22 72 L 22 62 L 32 62"/>
+      <path d="M 1002 72 L 1002 62 L 992 62"/>
+      <path d="M 22 544 L 22 554 L 32 554"/>
+      <path d="M 1002 544 L 1002 554 L 992 554"/>
+    </g>
+
+    <!-- LEFT COLUMN: Brand + Oscilloscope + Context Budget Meter -->
+    <g transform="translate(46, 80)">
+      <!-- Medical cross emblem + label -->
+      <rect x="0" y="0" width="38" height="38" rx="9" fill="#0F8A5F"/>
+      <rect x="16" y="8" width="6" height="22" rx="1.5" fill="#F7F4EC"/>
+      <rect x="8" y="16" width="22" height="6" rx="1.5" fill="#F7F4EC"/>
+
+      <text x="50" y="16" class="mono" font-size="11.5" font-weight="700" fill="#0F8A5F" letter-spacing="1.6">OMP EXTENSION</text>
+      <text x="50" y="34" class="mono" font-size="12" fill="#525D59">v0.1.0  •  /skill-doctor</text>
+
+      <!-- Main Wordmark -->
+      <text x="0" y="90" class="sans" font-size="44" font-weight="800" fill="#171C1A" letter-spacing="-1.2">omp-skill-doctor</text>
+      <text x="2" y="118" class="sans" font-size="16" font-weight="500" fill="#46514D">Audit skill usage, inspect every-turn context cost,</text>
+      <text x="2" y="140" class="sans" font-size="16" font-weight="500" fill="#46514D">and safely disable auto-invoke for unused skills.</text>
+
+      <!-- Oscilloscope / Heartbeat Usage Monitor -->
+      <g transform="translate(0, 166)" filter="url(#card-shadow)">
+        <rect width="430" height="114" rx="12" fill="url(#scope-bg)" stroke="#26322E" stroke-width="1.5"/>
+        <!-- Subtle scope graticule -->
+        <g stroke="#22C58B" stroke-opacity="0.10" stroke-width="1">
+          <line x1="0" y1="38" x2="430" y2="38"/>
+          <line x1="0" y1="76" x2="430" y2="76"/>
+          <line x1="86" y1="0" x2="86" y2="114"/>
+          <line x1="172" y1="0" x2="172" y2="114"/>
+          <line x1="258" y1="0" x2="258" y2="114"/>
+          <line x1="344" y1="0" x2="344" y2="114"/>
+        </g>
+
+        <text x="16" y="22" class="mono" font-size="10.5" font-weight="600" fill="#7EA194" letter-spacing="1">SESSION PULSE // JSONL BACKFILL + LIVE HOOKS</text>
+        <text x="366" y="22" class="mono" font-size="10.5" font-weight="700" fill="#22C58B">LIVE</text>
+        <circle cx="404" cy="18" r="4" fill="#22C58B" class="pulse-dot"/>
+
+        <!-- Base dim ECG guide -->
+        <path d="M 16 74 L 78 74 L 90 74 L 98 62 L 106 86 L 116 38 L 126 92 L 136 74 L 198 74 L 210 66 L 218 82 L 228 46 L 238 88 L 248 74 L 314 74 L 324 64 L 332 80 L 340 52 L 350 84 L 360 74 L 414 74"
+              fill="none" stroke="#22C58B" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Animated glowing ECG sweep -->
+        <path class="ecg-trace" filter="url(#ecg-glow)"
+              d="M 16 74 L 78 74 L 90 74 L 98 62 L 106 86 L 116 38 L 126 92 L 136 74 L 198 74 L 210 66 L 218 82 L 228 46 L 238 88 L 248 74 L 314 74 L 324 64 L 332 80 L 340 52 L 350 84 L 360 74 L 414 74"
+              fill="none" stroke="#2EE59D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Context Budget Savings Card -->
+      <g transform="translate(0, 300)" filter="url(#card-shadow)">
+        <rect width="430" height="104" rx="12" fill="#FDFCF9" stroke="#D7D0C2" stroke-width="1.2"/>
+        <text x="18" y="26" class="mono" font-size="11" font-weight="700" fill="#525D59" letter-spacing="0.9">EVERY-TURN CONTEXT OVERHEAD</text>
+        <g transform="translate(308, 10)">
+          <rect width="104" height="22" rx="11" fill="#E3F5ED" stroke="#A6DEC6" stroke-width="1"/>
+          <text x="52" y="15" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#0B7A53">-48% SAVED</text>
+        </g>
+
+        <!-- Gauge track -->
+        <rect x="18" y="44" width="394" height="16" rx="8" fill="#E9E4D8"/>
+        <!-- Ghost original full bar -->
+        <rect x="18" y="44" width="394" height="16" rx="8" fill="#D95F2B" fill-opacity="0.22"/>
+        <!-- Animated trimming emerald bar -->
+        <rect class="bar-trim" x="18" y="44" width="394" height="16" rx="8" fill="#0F8A5F"/>
+
+        <text x="18" y="84" class="mono" font-size="11.5" font-weight="700" fill="#171C1A">~8.9k est. tok/turn</text>
+        <text x="164" y="84" class="mono" font-size="11" fill="#6B7571">from ~17.0k via</text>
+        <text x="412" y="84" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#0F8A5F">skills.manualSkills</text>
+      </g>
+
+      <!-- Bottom command bar -->
+      <g transform="translate(0, 422)">
+        <rect width="430" height="36" rx="8" fill="#181D1B"/>
+        <text x="16" y="22.5" class="mono" font-size="12.5" font-weight="600" fill="#2EE59D">$</text>
+        <text x="32" y="22.5" class="mono" font-size="12.5" font-weight="600" fill="#F2F5F3">omp plugin install omp-skill-doctor</text>
+      </g>
+    </g>
+
+    <!-- RIGHT COLUMN: Clinical Skill Catalog Diagnostics Panel -->
+    <g filter="url(#card-shadow)">
+      <rect x="510" y="76" width="474" height="462" rx="14" fill="#FCFBF7" stroke="#CFC7B8" stroke-width="1.3"/>
+      <!-- Panel top bar -->
+      <path d="M 524 76 L 970 76 Q 984 76 984 90 L 984 124 L 510 124 L 510 90 Q 510 76 524 76 Z" fill="#EFEBE0"/>
+      <line x1="510" y1="124" x2="984" y2="124" stroke="#D8D1C3" stroke-width="1"/>
+      <text x="530" y="105" class="mono" font-size="12" font-weight="700" fill="#1B211F" letter-spacing="1.1">SKILL CATALOG DIAGNOSTICS</text>
+      <text x="862" y="105" class="mono" font-size="11" font-weight="600" fill="#5D6965">/skill:<tspan fill="#0F8A5F">name</tspan> OK</text>
+    </g>
+
+    <!-- Skill rows inside right panel -->
+    <g transform="translate(528, 142)">
+      <!-- Column header -->
+      <text x="10" y="14" class="mono" font-size="10.5" font-weight="700" fill="#77827E" letter-spacing="0.8">SKILL</text>
+      <text x="218" y="14" class="mono" font-size="10.5" font-weight="700" fill="#77827E" letter-spacing="0.8">USES</text>
+      <text x="282" y="14" class="mono" font-size="10.5" font-weight="700" fill="#77827E" letter-spacing="0.8">TURN</text>
+      <text x="352" y="14" class="mono" font-size="10.5" font-weight="700" fill="#77827E" letter-spacing="0.8">STATE</text>
+
+      <!-- Row 1: Unused -> dimming -->
+      <g class="dim-card-1" transform="translate(0, 26)">
+        <rect width="438" height="44" rx="8" fill="#FFF7F2" stroke="#EAB89F" stroke-width="1.1" stroke-dasharray="4 3"/>
+        <circle cx="16" cy="22" r="4" fill="#D95F2B"/>
+        <text x="28" y="20" class="mono" font-size="12.5" font-weight="700" fill="#1B211F">genai-hub-eval</text>
+        <text x="28" y="34" class="mono" font-size="10" fill="#7A655A">cl-plug:user  •  never used</text>
+        <text x="220" y="26" class="mono" font-size="12" fill="#9A5335">0 / 0</text>
+        <text x="282" y="26" class="mono" font-size="12" font-weight="700" fill="#D95F2B">~280t</text>
+        <rect x="344" y="11" width="82" height="22" rx="5" fill="#FCE4D7"/>
+        <text x="385" y="25.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#B54618">MANUAL →</text>
+      </g>
+
+      <!-- Row 2: Active -->
+      <g transform="translate(0, 78)">
+        <rect width="438" height="44" rx="8" fill="#F3FBF7" stroke="#A8DFC6" stroke-width="1.1"/>
+        <circle cx="16" cy="22" r="4" fill="#0F8A5F"/>
+        <text x="28" y="20" class="mono" font-size="12.5" font-weight="700" fill="#1B211F">fable-thinking</text>
+        <text x="28" y="34" class="mono" font-size="10" fill="#4E6D61">agents:user  •  2d ago</text>
+        <text x="216" y="26" class="mono" font-size="12" font-weight="600" fill="#0B7A53">87 / 1</text>
+        <text x="282" y="26" class="mono" font-size="12" fill="#2A3934">~256t</text>
+        <rect x="344" y="11" width="82" height="22" rx="5" fill="#DDF5EA"/>
+        <text x="385" y="25.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#0B7A53">ACTIVE</text>
+      </g>
+
+      <!-- Row 3: Manual-only used -> dimming -->
+      <g class="dim-card-2" transform="translate(0, 130)">
+        <rect width="438" height="44" rx="8" fill="#FFF7F2" stroke="#EAB89F" stroke-width="1.1" stroke-dasharray="4 3"/>
+        <circle cx="16" cy="22" r="4" fill="#D95F2B"/>
+        <text x="28" y="20" class="mono" font-size="12.5" font-weight="700" fill="#1B211F">ai-core-sdk-js</text>
+        <text x="28" y="34" class="mono" font-size="10" fill="#7A655A">only via /skill:  •  1d ago</text>
+        <text x="220" y="26" class="mono" font-size="12" fill="#9A5335">0 / 3</text>
+        <text x="282" y="26" class="mono" font-size="12" font-weight="700" fill="#D95F2B">~217t</text>
+        <rect x="344" y="11" width="82" height="22" rx="5" fill="#FCE4D7"/>
+        <text x="385" y="25.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#B54618">MAN-USE</text>
+      </g>
+
+      <!-- Row 4: Active -->
+      <g transform="translate(0, 182)">
+        <rect width="438" height="44" rx="8" fill="#F3FBF7" stroke="#A8DFC6" stroke-width="1.1"/>
+        <circle cx="16" cy="22" r="4" fill="#0F8A5F"/>
+        <text x="28" y="20" class="mono" font-size="12.5" font-weight="700" fill="#1B211F">simple-english</text>
+        <text x="28" y="34" class="mono" font-size="10" fill="#4E6D61">agents:user  •  today</text>
+        <text x="216" y="26" class="mono" font-size="12" font-weight="600" fill="#0B7A53">8 / 15</text>
+        <text x="282" y="26" class="mono" font-size="12" fill="#2A3934">~222t</text>
+        <rect x="344" y="11" width="82" height="22" rx="5" fill="#DDF5EA"/>
+        <text x="385" y="25.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#0B7A53">ACTIVE</text>
+      </g>
+
+      <!-- Row 5: Unused -> dimming -->
+      <g class="dim-card-3" transform="translate(0, 234)">
+        <rect width="438" height="44" rx="8" fill="#FFF7F2" stroke="#EAB89F" stroke-width="1.1" stroke-dasharray="4 3"/>
+        <circle cx="16" cy="22" r="4" fill="#D95F2B"/>
+        <text x="28" y="20" class="mono" font-size="12.5" font-weight="700" fill="#1B211F">docker-kits</text>
+        <text x="28" y="34" class="mono" font-size="10" fill="#7A655A">agents:user  •  never used</text>
+        <text x="220" y="26" class="mono" font-size="12" fill="#9A5335">0 / 0</text>
+        <text x="282" y="26" class="mono" font-size="12" font-weight="700" fill="#D95F2B">~199t</text>
+        <rect x="344" y="11" width="82" height="22" rx="5" fill="#FCE4D7"/>
+        <text x="385" y="25.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#B54618">MANUAL →</text>
+      </g>
+
+      <!-- Row 6: Already Manual-Only -->
+      <g transform="translate(0, 286)">
+        <rect width="438" height="44" rx="8" fill="#F4F2EC" stroke="#D5CEC0" stroke-width="1"/>
+        <circle cx="16" cy="22" r="4" fill="#8C9692"/>
+        <text x="28" y="20" class="mono" font-size="12.5" font-weight="600" fill="#636D69">wayfinder</text>
+        <text x="28" y="34" class="mono" font-size="10" fill="#818B87">manualSkills  •  0 tok/turn</text>
+        <text x="220" y="26" class="mono" font-size="12" fill="#818B87">0 / 2</text>
+        <text x="292" y="26" class="mono" font-size="12" font-weight="700" fill="#818B87">—</text>
+        <rect x="344" y="11" width="82" height="22" rx="5" fill="#E6E1D6"/>
+        <text x="385" y="25.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#5D6763">MANUAL</text>
+      </g>
+    </g>
+
+    <!-- Animated green diagnostic laser sweep over the skill list -->
+    <g clip-path="url(#scanner-clip)">
+      <g class="scan-beam">
+        <rect x="524" y="138" width="446" height="34" fill="url(#beam-grad)"/>
+        <line x1="524" y1="172" x2="970" y2="172" stroke="#0F9D6B" stroke-width="2"/>
+      </g>
+    </g>
+
+    <!-- Bottom capability strip inside right panel -->
+    <g transform="translate(528, 488)">
+      <rect width="140" height="32" rx="7" fill="#EFEBE0" stroke="#D8D1C3" stroke-width="1"/>
+      <text x="70" y="20" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#2A3330">JSONL Backfill</text>
+
+      <rect x="149" width="140" height="32" rx="7" fill="#EFEBE0" stroke="#D8D1C3" stroke-width="1"/>
+      <text x="219" y="20" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#2A3330">Safe YAML Edit</text>
+
+      <rect x="298" width="140" height="32" rx="7" fill="#EFEBE0" stroke="#D8D1C3" stroke-width="1"/>
+      <text x="368" y="20" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#2A3330">Live hideSkill()</text>
+    </g>
+
+    <!-- Crisp outer border -->
+    <rect x="1" y="1" width="1022" height="574" rx="19.5" fill="none" stroke="#C5BDB0" stroke-width="1.5"/>
+  </g>
+</svg>

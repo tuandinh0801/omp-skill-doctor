@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Install dev dependencies
+        run: bun install --frozen-lockfile
+      - name: Typecheck
+        run: bun run typecheck
+      - name: Run unit & integration tests
+        run: bun test tests/
+      - name: Install omp & verify extension RPC load
+        env:
+          OPENAI_API_KEY: sk-ci-dummy
+        run: |
+          bun install -g @oh-my-pi/pi-coding-agent@latest
+          echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
+          omp --version
+          out=$(printf '{"id":"1","type":"get_state"}\n' | omp --mode rpc --no-extensions --no-ui -e ./extensions/skill-doctor.ts --offline)
+          echo "$out" | grep -q '"command":"get_state","success":true'
